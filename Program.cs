@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -52,20 +52,31 @@ namespace SydneyHotel
             List<Reservation> reservations = new List<Reservation>();
             for (int i = 0; i < customers; i++)
             {
-                Console.Write("Enter customer name: ");
-                string name = Console.ReadLine();
+                string name = ReadName("Enter customer name: ");   // WEEK 6 CHANGE 1
                 int nights = ReadNumber("Enter the number of nights (1-20): ", 1, 20);
                 bool roomService = ReadYesNo("Enter yes/no to indicate whether you want a room service: ");
 
                 Reservation r = new Reservation(name, nights, roomService);
                 reservations.Add(r);
-                Console.WriteLine($"The total price for {r.CustomerName} is ${r.TotalPrice:F2}");
+                Receipt.Print(r);                                   // WEEK 6 CHANGE 2
                 Console.WriteLine("\n--------------------------------------------------------------------");
             }
 
             PrintSummary(reservations);
             Console.WriteLine("Press any key to continue....");
             Console.ReadLine();
+        }
+
+        // WEEK 6 CHANGE 1: customer name cannot be left blank
+        static string ReadName(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string name = (Console.ReadLine() ?? "").Trim();
+                if (name.Length > 0) return name;
+                Console.WriteLine("Name cannot be empty.");
+            }
         }
 
         // CHANGE 1: validation functions that keep asking until the input is valid
